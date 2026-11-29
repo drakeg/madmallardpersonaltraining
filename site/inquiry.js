@@ -3,6 +3,12 @@ const form = document.getElementById('inquiry');
 const result = document.getElementById('result');
 const download = document.getElementById('download');
 let summary = '';
+// Accept only existing goal options from service-page links.
+if (typeof location !== 'undefined') {
+  const requested = new URLSearchParams(location.search).get('goal');
+  const goal = document.getElementById('goal');
+  if (requested && Array.from(goal.options).some(option => option.value === requested)) goal.value = requested;
+}
 document.querySelectorAll('[data-goal]').forEach(link => link.addEventListener('click', () => {
   document.getElementById('goal').value = link.dataset.goal;
   invalidate();
