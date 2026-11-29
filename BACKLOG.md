@@ -11,3 +11,5 @@
 - Browser quality suite and educational guides implemented in next PR; validate CI and deployed site before marking complete. Full accessibility audit and actual lead delivery remain open.
 
 - Training pathway details and consultation goal handoff implemented in current increment; verify CI. Browser suite passed PR #178; keep full accessibility audit and Cloudflare smoke tests open.
+
+- Weekly training time planner implemented; verify CI and live deployment. Real inquiry delivery and confirmed trainer profile remain open.
