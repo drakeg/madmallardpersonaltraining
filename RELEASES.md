@@ -13,3 +13,6 @@ No production release verified. Static preview is under development. Legacy Word
 
 - Dedicated training pathways page with validated goal-prefilled consultation links and browser regression coverage.
 - Browser quality checks passed PR #178 on Ubuntu 24.04.
+
+- Weekly training time planner with local-only calculation, reset and mobile browser coverage.
+- Service pathway CI passed on PR #179.
