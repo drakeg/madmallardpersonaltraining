@@ -10,3 +10,6 @@ No production release verified. Static preview is under development. Legacy Word
 
 - Three linked educational guides with shared branding.
 - Chromium regression suite covering responsive layouts, asset loading, keyboard navigation, consultation export/reset and guide navigation (CI pending).
+
+- Dedicated training pathways page with validated goal-prefilled consultation links and browser regression coverage.
+- Browser quality checks passed PR #178 on Ubuntu 24.04.
