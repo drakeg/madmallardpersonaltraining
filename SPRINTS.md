@@ -11,3 +11,6 @@
 
 - Sprint 4 quality gate: Chromium tests at 390/768/1024/1440 widths and consultation/guide navigation implemented; CI execution pending.
 - Sprint 5 increment: Published source for three educational guides using shared brand CSS; contact delivery remains blocked on verified configuration.
+
+- Sprint 4 browser quality gate: verified passing on PR #178 after pinning Ubuntu 24.04 (run 46221335325); deployed visual QA remains open.
+- Sprint 5: Training pathway details and goal-prefilled consultation navigation implemented; new CI pending.
