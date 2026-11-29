@@ -65,6 +65,26 @@ class BrowserTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_service_pathways(self):
+        page = self.browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+        try:
+            for section, label, goal in (
+                ("strength", "strength", "Build strength"),
+                ("fitness", "fitness", "Improve general fitness"),
+                ("habits", "habits", "Build consistent habits"),
+            ):
+                page.goto(self.url)
+                page.locator(f'a[href="training.html#{section}"]').click()
+                self.assertTrue(page.locator("#"+section).is_visible())
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+                page.get_by_role("link", name=f"Prepare a {label} inquiry").click()
+                self.assertEqual(page.locator("#goal").input_value(), goal)
+                self.assertTrue(page.url.endswith("#start"))
+            page.goto(self.url+"?goal=unknown#start")
+            self.assertEqual(page.locator("#goal").input_value(), "")
+        finally:
+            page.close()
+
     def test_consultation_workflow(self):
         page = self.browser.new_page(viewport={"width":390,"height":844}, accept_downloads=True, reduced_motion="reduce")
         try:
