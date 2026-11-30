@@ -85,6 +85,30 @@ class BrowserTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_weekly_planner(self):
+        page = self.browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+        try:
+            page.goto(self.url)
+            page.get_by_role("link", name="Try the weekly training planner").click()
+            self.assertTrue(page.url.endswith("planner.html"))
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+            page.get_by_role("button", name="Calculate weekly time").click()
+            self.assertEqual(page.locator("#planner-result").inner_text(), "")
+            page.locator("#sessions").select_option("3")
+            page.locator("#minutes").select_option("45")
+            page.get_by_role("button", name="Calculate weekly time").click()
+            self.assertIn("135 minutes per week", page.locator("#planner-result").inner_text())
+            self.assertIn("2 h 15 min", page.locator("#planner-result").inner_text())
+            page.locator("#minutes").select_option("60")
+            self.assertEqual(page.locator("#planner-result").inner_text(), "")
+            page.get_by_role("button", name="Calculate weekly time").click()
+            self.assertIn("180 minutes per week", page.locator("#planner-result").inner_text())
+            page.get_by_role("button", name="Reset").click()
+            self.assertEqual(page.locator("#planner-result").inner_text(), "")
+            self.assertEqual(page.locator("#sessions").input_value(), "")
+        finally:
+            page.close()
+
     def test_consultation_workflow(self):
         page = self.browser.new_page(viewport={"width":390,"height":844}, accept_downloads=True, reduced_motion="reduce")
         try:

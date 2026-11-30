@@ -14,3 +14,6 @@
 
 - Sprint 4 browser quality gate: verified passing on PR #178 after pinning Ubuntu 24.04 (run 46221335325); deployed visual QA remains open.
 - Sprint 5: Training pathway details and goal-prefilled consultation navigation implemented; new CI pending.
+
+- Sprint 5 service pathways: PR #179 merged; CI passed (run 46221821286).
+- Sprint 5 weekly time planner: implementation and browser regression coverage added; CI pending.
