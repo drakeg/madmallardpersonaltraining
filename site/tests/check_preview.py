@@ -32,7 +32,7 @@ class PreviewTests(unittest.TestCase):
         self.assertFalse((ROOT.parent / "site-preview").exists())
         for legacy in ("wp-admin", "wp-content", "wp-includes", "wp-config.php"):
             self.assertFalse((ROOT.parent / legacy).exists(), legacy)
-        for src in page.scripts: self.assertTrue((ROOT / src).is_file())
+        for src in page.scripts: self.assertTrue((ROOT / src.lstrip('/')).is_file())
     def test_preview_config(self):
         config = json.loads((ROOT.parent / "wrangler.jsonc").read_text())
         self.assertEqual(config["assets"]["directory"], "./site")
