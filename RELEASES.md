@@ -16,3 +16,5 @@ No production release verified. Static preview is under development. Legacy Word
 
 - Weekly training time planner with local-only calculation, reset and mobile browser coverage.
 - Service pathway CI passed on PR #179.
+
+- Centralized browser-rendered public branding and customer-named consultation exports; alternate-brand regression coverage added. Not yet a complete white-label product.
