@@ -13,3 +13,5 @@
 - Training pathway details and consultation goal handoff implemented in current increment; verify CI. Browser suite passed PR #178; keep full accessibility audit and Cloudflare smoke tests open.
 
 - Weekly training time planner implemented; verify CI and live deployment. Real inquiry delivery and confirmed trainer profile remain open.
+
+- P1: White-label foundation implemented in current PR. Next: generate customer-branded static fallbacks at build time, complete all theme tokens and asset replacement, test no-JavaScript surfaces, and add persistent authorized branding GUI with owner bootstrap, closed registration and role delegation. No paid infrastructure without approval.

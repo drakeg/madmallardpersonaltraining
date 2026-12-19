@@ -109,6 +109,31 @@ class BrowserTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_alternate_brand(self):
+        page = self.browser.new_page(accept_downloads=True)
+        try:
+            script = (ROOT / "assets/brand/identity.js").read_text()
+            script = script.replace('"Mad Mallard Personal Training"', '"Example Fitness Studio"').replace('"MAD MALLARD"', '"EXAMPLE FITNESS"').replace('"mad-mallard"', '"example-fitness"').replace('"#102d24"', '"#142c4e"')
+            page.route("**/assets/brand/identity.js", lambda route: route.fulfill(status=200, content_type="application/javascript", body=script))
+            for path in ("", "training.html", "guides.html", "planner.html", "404.html"):
+                page.goto(self.url+path)
+                self.assertIn("Example Fitness Studio", page.title())
+                self.assertIn("Example Fitness Studio", page.locator("[data-brand-name]").first.inner_text())
+                self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--forest').trim()"), "#142c4e")
+                self.assertNotIn("Mad Mallard Personal Training", page.locator("body").inner_text())
+            page.goto(self.url)
+            page.locator("#goal").select_option("Build strength")
+            page.locator("#experience").select_option("Beginner")
+            page.locator("#equipment").select_option("Gym access")
+            page.locator("#schedule").select_option("1–2 days")
+            page.get_by_role("button", name="Prepare inquiry").click()
+            with page.expect_download() as download:
+                page.get_by_role("button", name="Save inquiry").click()
+            self.assertEqual(download.value.suggested_filename, "example-fitness-training-inquiry.txt")
+            self.assertIn("Example Fitness Studio", Path(download.value.path()).read_text(encoding="utf-8"))
+        finally:
+            page.close()
+
     def test_consultation_workflow(self):
         page = self.browser.new_page(viewport={"width":390,"height":844}, accept_downloads=True, reduced_motion="reduce")
         try:

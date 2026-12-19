@@ -17,3 +17,6 @@
 
 - Sprint 5 service pathways: PR #179 merged; CI passed (run 46221821286).
 - Sprint 5 weekly time planner: implementation and browser regression coverage added; CI pending.
+
+- Sprint 5 weekly planner merged in PR #180.
+- White-label foundation increment: shared public identity configuration and alternate-brand browser regression implemented; CI pending. Build-time fallback branding and owner/admin GUI remain follow-up acceptance criteria.
